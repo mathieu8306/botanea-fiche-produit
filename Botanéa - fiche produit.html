@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Botanéa ERP — Fiche produit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green-900: #143a1f;
+    --green-800: #1f4d2c;
+    --green-700: #2a6038;
+    --green-500: #6b8e5c;
+    --green-100: #e8efe2;
+    --green-50:  #f3f7ef;
+    --bg:        #fafaf6;
+    --card:      #ffffff;
+    --border:    #e6e3dc;
+    --border-strong: #d3cfc4;
+    --text:      #1a2f22;
+    --text-soft: #5a665a;
+    --text-mute: #8c8f86;
+    --amber-bg:  #fff8e7;
+    --amber:     #b89456;
+    --shadow-sm: 0 1px 2px rgba(20, 58, 31, 0.04);
+    --shadow:    0 2px 12px rgba(20, 58, 31, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ TOP BAR ============ */
+  .topbar {
+    background: var(--green-900);
+    color: #f3f7ef;
+    padding: 10px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.2px;
+  }
+  .brand-leaf {
+    width: 22px; height: 22px;
+    color: #c8d9bd;
+  }
+  .breadcrumb {
+    color: #b7c4b1;
+    font-size: 12.5px;
+  }
+  .breadcrumb b { color: #f3f7ef; font-weight: 500; }
+  .topbar-user {
+    display: flex; align-items: center; gap: 14px;
+    color: #d6dfd1;
+  }
+  .avatar {
+    width: 28px; height: 28px;
+    background: var(--green-500);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  /* ============ PAGE LAYOUT ============ */
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 28px 100px;
+  }
+
+  /* ============ PRODUCT HEADER CARD ============ */
+  .product-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 108px 1fr auto;
+    gap: 22px;
+    align-items: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .product-photo {
+    width: 108px; height: 108px;
+    background: linear-gradient(135deg, #e8efe2, #d6e3cb);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green-800);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-photo svg { width: 56px; height: 56px; }
+  .product-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.5), transparent 60%);
+    pointer-events: none;
+  }
+  .product-meta-code {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-mute);
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .product-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--green-900);
+    letter-spacing: -0.2px;
+  }
+  .product-sub {
+    color: var(--text-soft);
+    font-size: 13px;
+  }
+  .product-sub span + span::before {
+    content: "·";
+    margin: 0 8px;
+    color: var(--border-strong);
+  }
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--green-100);
+    color: var(--green-800);
+    border: 1px solid #cfdcc5;
+  }
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green-700);
+  }
+  .header-actions {
+    display: flex; gap: 8px;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-soft);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .btn-ghost:hover {
+    background: var(--green-50);
+    color: var(--green-800);
+    border-color: var(--green-500);
+  }
+
+  /* ============ TABS ============ */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+    padding: 6px 6px 0;
+    overflow-x: auto;
+  }
+  .tab {
+    background: transparent;
+    border: none;
+    padding: 13px 18px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text-soft);
+    cursor: pointer;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab:hover { color: var(--green-800); }
+  .tab.active {
+    color: var(--green-900);
+    border-bottom-color: var(--green-800);
+    font-weight: 600;
+  }
+  .tab-num {
+    display: inline-flex;
+    width: 19px; height: 19px;
+    border-radius: 5px;
+    background: var(--green-50);
+    color: var(--green-700);
+    align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Fraunces', serif;
+  }
+  .tab.active .tab-num {
+    background: var(--green-800);
+    color: #fff;
+  }
+
+  /* ============ TAB PANELS ============ */
+  .panel-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow-sm);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .panel-header {
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-header h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 19px;
+    margin: 0 0 4px;
+    color: var(--green-900);
+    letter-spacing: -0.1px;
+  }
+  .panel-header p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 13px;
+  }
+
+  /* ============ FIELD GRID ============ */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px 28px; }
+  .grid-1 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--green-800);
+    margin: 28px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border-strong);
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* ============ FIELDS ============ */
+  .field { display: flex; flex-direction: column; }
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field input[type="text"],
+  .field input[type="number"],
+  .field input[type="date"],
+  .field select,
+  .field textarea {
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(42, 96, 56, 0.12);
+  }
+  .field textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+  .input-suffix {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .input-suffix input {
+    border: none !important;
+    flex: 1;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-family: inherit;
+    background: transparent;
+  }
+  .input-suffix input:focus { outline: none; box-shadow: none !important; }
+  .input-suffix .suffix {
+    padding: 0 12px;
+    color: var(--text-mute);
+    font-size: 12.5px;
+    background: var(--green-50);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    border-left: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  /* ============ IMPACT FIELDS ============ */
+  .impact {
+    background: var(--amber-bg);
+    border-left: 3px solid var(--amber);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 0;
+  }
+  .impact label { color: #6e4d1a; }
+  .impact-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f0d99a;
+    color: #5d420f;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-left: 6px;
+  }
+  .impact-badge svg { width: 9px; height: 9px; }
+
+  /* ============ TOGGLE ============ */
+  .toggle-row {
+    display: flex; align-items: center; gap: 10px;
+    padding-top: 22px;
+  }
+  .toggle {
+    position: relative;
+    width: 38px; height: 22px;
+    background: var(--border-strong);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .15s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .toggle.on { background: var(--green-700); }
+  .toggle.on::after { transform: translateX(16px); }
+  .toggle-label { font-size: 13.5px; color: var(--text); font-weight: 500; }
+
+  /* ============ CHECKBOXES ============ */
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all .15s;
+    user-select: none;
+  }
+  .check input { accent-color: var(--green-700); margin: 0; }
+  .check.checked {
+    background: var(--green-50);
+    border-color: var(--green-700);
+    color: var(--green-900);
+    font-weight: 500;
+  }
+  .check.impact-check.checked {
+    background: var(--amber-bg);
+    border-color: var(--amber);
+    color: #5d420f;
+  }
+
+  /* ============ TABLES ============ */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 13px;
+  }
+  table.data th {
+    background: var(--green-50);
+    color: var(--green-900);
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  table.data td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data tr:hover td { background: #fbfaf3; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data .mono { font-family: ui-monospace, 'SFMono-Regular', monospace; font-size: 12.5px; color: var(--text-soft); }
+  .table-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    background: transparent;
+    border: 1px dashed var(--border-strong);
+    color: var(--green-800);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .table-add:hover { background: var(--green-50); border-style: solid; border-color: var(--green-700); }
+
+  /* ============ FOOTER ACTIONS ============ */
+  .footer-actions {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    z-index: 50;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .footer-info {
+    color: var(--text-mute);
+    font-size: 12.5px;
+  }
+  .footer-buttons { display: flex; gap: 10px; }
+  .btn-secondary {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: var(--green-50); }
+  .btn-primary {
+    background: var(--green-800);
+    color: #fff;
+    border: 1px solid var(--green-800);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn-primary:hover { background: var(--green-900); }
+
+  /* ============ HINTS ============ */
+  .hint {
+    font-size: 12px;
+    color: var(--text-mute);
+    margin-top: 4px;
+  }
+  .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background: var(--amber-bg);
+    border: 1px solid #f0d99a;
+    border-radius: 8px;
+    color: #5d420f;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .legend svg { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-leaf" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2c-5 4-7 8-7 12a7 7 0 0 0 14 0c0-4-2-8-7-12zm0 18a5 5 0 0 1-5-5c0-3 2-6 5-9 3 3 5 6 5 9a5 5 0 0 1-5 5z"/>
+      <path d="M12 6c-2 2-3 4-3 6h6c0-2-1-4-3-6z" opacity="0.5"/>
+    </svg>
+    Botanéa ERP
+  </div>
+  <div class="breadcrumb">
+    Données de référence &nbsp;›&nbsp; Articles &nbsp;›&nbsp; <b>BOT-VIS-CR-001</b>
+  </div>
+  <div class="topbar-user">
+    <span>M. Lefèvre · Resp. catalogue</span>
+    <span class="avatar">ML</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ============ PRODUCT HEADER ============ -->
+  <section class="product-header">
+    <div class="product-photo">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="20" y="22" width="24" height="32" rx="3"/>
+        <path d="M24 22V16h16v6"/>
+        <path d="M28 16c0-3 2-6 4-9 2 3 4 6 4 9"/>
+        <path d="M26 36c2-2 4-2 6 0s4 2 6 0" opacity="0.5"/>
+      </svg>
+    </div>
+    <div>
+      <div class="product-meta-code">Article · BOT-VIS-CR-001</div>
+      <h1 class="product-title">Éclat Botanique — Crème visage hydratante</h1>
+      <div class="product-sub">
+        <span>Soin du visage › Crèmes hydratantes</span>
+        <span>3 déclinaisons</span>
+        <span>Créée le 14/03/2024</span>
+        <span>Dernière modif. 22/05/2026</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="status-badge"><span class="status-dot"></span> Actif</span>
+      <div class="header-actions">
+        <button class="btn-ghost">Dupliquer</button>
+        <button class="btn-ghost">Historique</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABS ============ -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="t1"><span class="tab-num">1</span> Identification</button>
+    <button class="tab" data-tab="t2"><span class="tab-num">2</span> Composition &amp; réglementation</button>
+    <button class="tab" data-tab="t3"><span class="tab-num">3</span> Logistique &amp; conditionnement</button>
+    <button class="tab" data-tab="t4"><span class="tab-num">4</span> Achats &amp; production</button>
+    <button class="tab" data-tab="t5"><span class="tab-num">5</span> Vente &amp; tarifs</button>
+    <button class="tab" data-tab="t6"><span class="tab-num">6</span> Comptabilité &amp; fiscalité</button>
+  </nav>
+
+  <div class="panel-wrap">
+
+    <!-- ====== TAB 1 — IDENTIFICATION ====== -->
+    <section class="panel active" id="t1">
+      <header class="panel-header">
+        <h2>Identification</h2>
+        <p>Informations principales permettant de reconnaître le produit sans ambiguïté dans le catalogue.</p>
+      </header>
+
+      <div class="legend">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity="0.2"/><path d="M12 7v6m0 2v2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        Les champs surlignés en jaune ont un impact transverse sur d'autres modules de l'ERP.
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Code article</label>
+          <input type="text" value="BOT-VIS-CR-001" readonly />
+          <span class="hint">Généré automatiquement à la création.</span>
+        </div>
+        <div class="field">
+          <label>Désignation commerciale</label>
+          <input type="text" value="Éclat Botanique — Crème visage hydratante" />
+        </div>
+        <div class="field">
+          <label>Famille</label>
+          <select>
+            <option>Soin du visage</option>
+            <option>Soin du corps</option>
+            <option>Produits capillaires</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sous-famille</label>
+          <select>
+            <option>Crèmes hydratantes</option>
+            <option>Sérums</option>
+            <option>Démaquillants</option>
+            <option>Masques</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Statut</label>
+          <select>
+            <option>Actif</option>
+            <option>Arrêté</option>
+            <option>Édition limitée</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Type d'article</label>
+          <select>
+            <option>Produit fini</option>
+            <option>Matière première</option>
+            <option>Emballage</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="section-title">Déclinaisons</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Code SKU</th>
+            <th>Contenance</th>
+            <th>Désignation variante</th>
+            <th>Statut</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">BOT-VIS-CR-001-30</td>
+            <td>30 ml</td>
+            <td>Éclat Botanique — Format découverte</td>
+            <td><span class="status-badge"><span class="status-dot"></span> Actif</span></td>
+            <td style="text-align:right; color: var(--text-mute);">Modifier</td>
+          </tr>
+          <tr>
+            <td class="mono">BOT-VIS-CR-001-50</td>
+            <td>50 ml</td>
+            <td>Éclat Botanique — Format standard</td>
+            <td><span class="status-badge"><span class="status-dot"></span> Actif</span></td>
+            <td style="text-align:right; color: var(--text-mute);">Modifier</td>
+          </tr>
+          <tr>
+            <td class="mono">BOT-VIS-CR-001-100</td>
+            <td>100 ml</td>
+            <td>Éclat Botanique — Grand format</td>
+            <td><span class="status-badge"><span class="status-dot"></span> Actif</span></td>
+            <td style="text-align:right; color: var(--text-mute);">Modifier</td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="table-add">+ Ajouter une déclinaison</button>
+
+      <h3 class="section-title">Description marketing</h3>
+      <div class="field">
+        <textarea>Crème visage hydratante riche, formulée à partir d'huile d'argan biologique et de beurre de karité du Burkina Faso. Sa texture fondante apporte confort et souplesse aux peaux mixtes à sèches. 98 % d'ingrédients d'origine naturelle, dont 72 % issus de l'agriculture biologique. Fabriquée à la main dans notre atelier de Nyons.</textarea>
+      </div>
+    </section>
+
+    <!-- ====== TAB 2 — COMPOSITION & RÉGLEMENTATION ====== -->
+    <section class="panel" id="t2">
+      <header class="panel-header">
+        <h2>Composition &amp; réglementation</h2>
+        <p>Informations exigées par le règlement européen 1223/2009 et utilisées par le marketing comme arguments produit.</p>
+      </header>
+
+      <div class="grid-1">
+        <div class="field">
+          <label>Liste des ingrédients (nomenclature INCI)</label>
+          <textarea style="min-height: 120px;">Aqua, Helianthus Annuus Seed Oil*, Glycerin, Cetearyl Alcohol, Argania Spinosa Kernel Oil*, Butyrospermum Parkii Butter*, Coco-Glucoside, Tocopherol, Lavandula Angustifolia Oil*, Sodium Benzoate, Potassium Sorbate, Citric Acid, Citral, Linalool, Limonene, Geraniol.
+
+*Ingrédients issus de l'agriculture biologique — 72 % du total.</textarea>
+          <span class="hint">Liste affichée sur l'emballage et sur les fiches techniques produit.</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">Allergènes déclarés <span class="impact-badge"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Impact qualité</span></h3>
+      <div class="impact" style="margin-bottom: 8px;">
+        <div class="checks">
+          <label class="check impact-check checked"><input type="checkbox" checked /> Citral</label>
+          <label class="check impact-check checked"><input type="checkbox" checked /> Linalool</label>
+          <label class="check impact-check checked"><input type="checkbox" checked /> Limonene</label>
+          <label class="check impact-check checked"><input type="checkbox" checked /> Geraniol</label>
+          <label class="check"><input type="checkbox" /> Eugenol</label>
+          <label class="check"><input type="checkbox" /> Coumarin</label>
+          <label class="check"><input type="checkbox" /> Benzyl Alcohol</label>
+        </div>
+        <span class="hint" style="color:#5d420f; margin-top: 8px; display:block;">Les allergènes cochés sont obligatoirement affichés sur l'emballage et alimentent les fiches techniques pour les revendeurs et la conformité réglementaire.</span>
+      </div>
+
+      <h3 class="section-title">Certifications <span class="impact-badge"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Impact marketing</span></h3>
+      <div class="impact">
+        <div class="checks">
+          <label class="check impact-check checked"><input type="checkbox" checked /> Cosmébio (Bio)</label>
+          <label class="check impact-check checked"><input type="checkbox" checked /> Vegan</label>
+          <label class="check impact-check checked"><input type="checkbox" checked /> Non testé sur les animaux</label>
+          <label class="check"><input type="checkbox" /> Ecocert</label>
+          <label class="check"><input type="checkbox" /> Slow Cosmétique</label>
+          <label class="check"><input type="checkbox" /> Origine France Garantie</label>
+        </div>
+      </div>
+
+      <h3 class="section-title">Durée d'utilisation &amp; conformité</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label>Période après ouverture (PAO)</label>
+          <div class="input-suffix">
+            <input type="number" value="12" />
+            <span class="suffix">mois</span>
+          </div>
+          <span class="hint">Symbole « pot ouvert » sur l'emballage.</span>
+        </div>
+        <div class="field">
+          <label>Date de durabilité minimale</label>
+          <input type="date" value="2027-06-30" />
+        </div>
+        <div class="field">
+          <label>Numéro de notification CPNP</label>
+          <input type="text" value="CPNP-2024-1247-FR" />
+          <span class="hint">Portail européen de notification.</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="field">
+          <label>Type de peau</label>
+          <select multiple style="min-height: 90px;">
+            <option selected>Peau mixte</option>
+            <option selected>Peau sèche</option>
+            <option>Peau normale</option>
+            <option>Peau grasse</option>
+            <option>Peau sensible</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Personne responsable (règlement 1223/2009)</label>
+          <input type="text" value="Botanéa SAS — 12 chemin des Lavandes, 26110 Nyons, France" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== TAB 3 — LOGISTIQUE ====== -->
+    <section class="panel" id="t3">
+      <header class="panel-header">
+        <h2>Logistique &amp; conditionnement</h2>
+        <p>Informations utilisées par l'entrepôt, la vente en ligne et les achats pour gérer le stock et les expéditions.</p>
+      </header>
+
+      <h3 class="section-title">Conditionnements</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Conditionnement</th>
+            <th>Contenance</th>
+            <th>Code-barres (EAN)</th>
+            <th class="num">Poids</th>
+            <th class="num">Unités / pack</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unité</td>
+            <td>30 ml</td>
+            <td class="mono">3 760 123 456 789</td>
+            <td class="num">50 g</td>
+            <td class="num">1</td>
+          </tr>
+          <tr>
+            <td>Unité</td>
+            <td>50 ml</td>
+            <td class="mono">3 760 123 456 796</td>
+            <td class="num">80 g</td>
+            <td class="num">1</td>
+          </tr>
+          <tr>
+            <td>Unité</td>
+            <td>100 ml</td>
+            <td class="mono">3 760 123 456 802</td>
+            <td class="num">150 g</td>
+            <td class="num">1</td>
+          </tr>
+          <tr>
+            <td>Coffret</td>
+            <td>3 formats</td>
+            <td class="mono">3 760 123 456 819</td>
+            <td class="num">320 g</td>
+            <td class="num">3</td>
+          </tr>
+          <tr>
+            <td>Carton</td>
+            <td>50 ml</td>
+            <td class="mono">3 760 123 456 826</td>
+            <td class="num">1,05 kg</td>
+            <td class="num">12</td>
+          </tr>
+          <tr>
+            <td>Palette</td>
+            <td>50 ml</td>
+            <td class="mono">—</td>
+            <td class="num">42 kg</td>
+            <td class="num">480</td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="table-add">+ Ajouter un conditionnement</button>
+
+      <h3 class="section-title">Traçabilité &amp; gestion en entrepôt</h3>
+      <div class="grid-3">
+        <div class="impact field" style="grid-column: span 1;">
+          <label>Gestion par lot <span class="impact-badge"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Traçabilité</span></label>
+          <div class="toggle-row" style="padding-top: 2px;">
+            <div class="toggle on"></div>
+            <span class="toggle-label">Activée</span>
+          </div>
+          <span class="hint" style="color:#5d420f; margin-top: 8px;">Indispensable pour la traçabilité et les rappels produit.</span>
+        </div>
+        <div class="impact field">
+          <label>Numéro de lot en cours</label>
+          <input type="text" value="L2026-052-001" style="background:#fff;" />
+          <span class="hint" style="color:#5d420f;">Lot fabriqué le 21/05/2026 — 1 200 unités.</span>
+        </div>
+        <div class="field">
+          <label>Emplacement principal</label>
+          <input type="text" value="A-12-03" />
+          <span class="hint">Zone A · Allée 12 · Étagère 03.</span>
+        </div>
+      </div>
+
+      <h3 class="section-title">Approvisionnement &amp; éco-contribution</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label>Seuil de réapprovisionnement</label>
+          <div class="input-suffix">
+            <input type="number" value="200" />
+            <span class="suffix">unités</span>
+          </div>
+          <span class="hint">Déclenche une alerte aux achats.</span>
+        </div>
+        <div class="field">
+          <label>Stock disponible (info)</label>
+          <div class="input-suffix">
+            <input type="number" value="847" readonly />
+            <span class="suffix">unités</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Éco-contribution</label>
+          <div class="input-suffix">
+            <input type="number" value="0,012" />
+            <span class="suffix">€ / unité</span>
+          </div>
+          <span class="hint">Reversée à CITEO pour le recyclage.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== TAB 4 — ACHATS & PRODUCTION ====== -->
+    <section class="panel" id="t4">
+      <header class="panel-header">
+        <h2>Achats &amp; production</h2>
+        <p>Composition de la formule et chaîne d'approvisionnement nécessaires à la fabrication et au calcul de la marge.</p>
+      </header>
+
+      <h3 class="section-title">Composition de la formule (recette)</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Matière première</th>
+            <th>Code interne</th>
+            <th>Fournisseur principal</th>
+            <th class="num">Quantité</th>
+            <th class="num">% formule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Eau purifiée</td><td class="mono">MP-EAU-001</td><td>Production interne</td><td class="num">31,00 g</td><td class="num">62,0 %</td></tr>
+          <tr><td>Huile de tournesol bio</td><td class="mono">MP-HUI-008</td><td>Provence Botanica SAS</td><td class="num">4,00 g</td><td class="num">8,0 %</td></tr>
+          <tr><td>Beurre de karité bio</td><td class="mono">MP-BEU-003</td><td>Karité Équitable SARL</td><td class="num">3,00 g</td><td class="num">6,0 %</td></tr>
+          <tr><td>Huile d'argan bio</td><td class="mono">MP-HUI-012</td><td>Argan Co-op Souss</td><td class="num">2,50 g</td><td class="num">5,0 %</td></tr>
+          <tr><td>Glycérine végétale</td><td class="mono">MP-GLY-001</td><td>Bio-Actifs Pyrénées</td><td class="num">2,00 g</td><td class="num">4,0 %</td></tr>
+          <tr><td>Alcool cétéarylique</td><td class="mono">MP-EMU-002</td><td>Bio-Actifs Pyrénées</td><td class="num">1,50 g</td><td class="num">3,0 %</td></tr>
+          <tr><td>Coco-glucoside</td><td class="mono">MP-EMU-007</td><td>Bio-Actifs Pyrénées</td><td class="num">1,00 g</td><td class="num">2,0 %</td></tr>
+          <tr><td>Vitamine E (Tocopherol)</td><td class="mono">MP-VIT-001</td><td>Provence Botanica SAS</td><td class="num">0,25 g</td><td class="num">0,5 %</td></tr>
+          <tr><td>Huile essentielle lavande</td><td class="mono">MP-HE-004</td><td>Distillerie de Nyons</td><td class="num">0,15 g</td><td class="num">0,3 %</td></tr>
+          <tr><td>Conservateurs (Na benzoate, K sorbate)</td><td class="mono">MP-CON-001</td><td>Bio-Actifs Pyrénées</td><td class="num">0,30 g</td><td class="num">0,6 %</td></tr>
+        </tbody>
+      </table>
+      <span class="hint" style="margin-top: 8px; display:block;">Recette calculée pour un pot de 50 ml — formule de référence.</span>
+
+      <h3 class="section-title">Fournisseurs</h3>
+      <div class="grid-2">
+        <div class="field">
+          <label>Fournisseur principal</label>
+          <select>
+            <option>Provence Botanica SAS (Drôme, France)</option>
+            <option>Karité Équitable SARL (Lyon, France)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Fournisseurs de secours</label>
+          <select multiple style="min-height: 80px;">
+            <option selected>Argan Co-op Souss (Maroc)</option>
+            <option selected>Bio-Actifs Pyrénées (Tarbes, France)</option>
+            <option>Distillerie de Nyons (Drôme, France)</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="section-title">Coûts &amp; délais</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label>Coût de revient (50 ml)</label>
+          <div class="input-suffix">
+            <input type="number" value="4,82" />
+            <span class="suffix">€ HT</span>
+          </div>
+          <span class="hint">Mis à jour le 15/05/2026.</span>
+        </div>
+        <div class="field">
+          <label>Délai de fabrication</label>
+          <div class="input-suffix">
+            <input type="number" value="14" />
+            <span class="suffix">jours</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Taille de lot standard</label>
+          <div class="input-suffix">
+            <input type="number" value="1200" />
+            <span class="suffix">unités</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== TAB 5 — VENTE & TARIFS ====== -->
+    <section class="panel" id="t5">
+      <header class="panel-header">
+        <h2>Vente &amp; tarifs</h2>
+        <p>Politique commerciale : un prix différent pour chaque canal, prêt à intégrer les futurs canaux export.</p>
+      </header>
+
+      <h3 class="section-title">Grille tarifaire par canal et par contenance</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Canal de vente</th>
+            <th>Conditions</th>
+            <th class="num">30 ml</th>
+            <th class="num">50 ml</th>
+            <th class="num">100 ml</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Boutique Lyon</b></td>
+            <td>TTC · vente à l'unité</td>
+            <td class="num">19,90 €</td>
+            <td class="num">28,90 €</td>
+            <td class="num">42,90 €</td>
+          </tr>
+          <tr>
+            <td><b>Vente en ligne</b></td>
+            <td>TTC · vente à l'unité</td>
+            <td class="num">19,90 €</td>
+            <td class="num">28,90 €</td>
+            <td class="num">42,90 €</td>
+          </tr>
+          <tr>
+            <td><b>Revendeur (France)</b></td>
+            <td>HT · prix grossiste · min. 12 u.</td>
+            <td class="num">9,95 €</td>
+            <td class="num">14,45 €</td>
+            <td class="num">21,45 €</td>
+          </tr>
+          <tr>
+            <td><b>Export Belgique</b></td>
+            <td>HT · min. 24 u.</td>
+            <td class="num">9,50 €</td>
+            <td class="num">13,80 €</td>
+            <td class="num">20,50 €</td>
+          </tr>
+          <tr>
+            <td><b>Export Suisse</b></td>
+            <td>HT · min. 24 u. · CHF</td>
+            <td class="num">10,15 CHF</td>
+            <td class="num">14,75 CHF</td>
+            <td class="num">21,90 CHF</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="section-title">Paramètres commerciaux</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label>Devise principale</label>
+          <select>
+            <option>EUR (€)</option>
+            <option>CHF (Fr.)</option>
+            <option>GBP (£)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quantité min. revendeur</label>
+          <div class="input-suffix">
+            <input type="number" value="12" />
+            <span class="suffix">unités</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Quantité min. export</label>
+          <div class="input-suffix">
+            <input type="number" value="24" />
+            <span class="suffix">unités</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Remises par palier (revendeurs)</h3>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Palier</th>
+            <th>Quantité commandée</th>
+            <th class="num">Remise appliquée</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Palier 1</td><td>De 12 à 50 unités</td><td class="num">0 %</td></tr>
+          <tr><td>Palier 2</td><td>De 51 à 100 unités</td><td class="num">−5 %</td></tr>
+          <tr><td>Palier 3</td><td>De 101 à 300 unités</td><td class="num">−8 %</td></tr>
+          <tr><td>Palier 4</td><td>Au-delà de 300 unités</td><td class="num">−12 %</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ====== TAB 6 — COMPTA & FISCALITÉ ====== -->
+    <section class="panel" id="t6">
+      <header class="panel-header">
+        <h2>Comptabilité &amp; fiscalité</h2>
+        <p>Paramètres qui automatisent les écritures comptables et la fiscalité applicable à chaque vente.</p>
+      </header>
+
+      <h3 class="section-title">Taux de TVA <span class="impact-badge"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg> Impact comptable</span></h3>
+      <div class="impact">
+        <div class="grid-3">
+          <div class="field">
+            <label>TVA France</label>
+            <select style="background:#fff;">
+              <option>20,00 % — Taux normal</option>
+              <option>10,00 % — Taux intermédiaire</option>
+              <option>5,50 % — Taux réduit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>TVA Belgique (export)</label>
+            <select style="background:#fff;">
+              <option>21,00 % — Taux normal</option>
+              <option>6,00 % — Taux réduit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>TVA Suisse (export)</label>
+            <select style="background:#fff;">
+              <option>7,70 % — Taux normal</option>
+              <option>2,50 % — Taux réduit</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Imputation comptable</h3>
+      <div class="grid-2">
+        <div class="impact field">
+          <label>Compte comptable de vente</label>
+          <input type="text" value="707100 — Ventes produits finis cosmétiques" style="background:#fff;" />
+          <span class="hint" style="color:#5d420f;">Utilisé automatiquement par le module de facturation.</span>
+        </div>
+        <div class="field">
+          <label>Compte comptable d'achat matières</label>
+          <input type="text" value="601000 — Achats matières premières" />
+        </div>
+      </div>
+
+      <h3 class="section-title">Analytique &amp; douane</h3>
+      <div class="grid-3">
+        <div class="field">
+          <label>Axe analytique — Famille</label>
+          <select>
+            <option>SOIN-VISAGE</option>
+            <option>SOIN-CORPS</option>
+            <option>CAPILLAIRE</option>
+          </select>
+          <span class="hint">Permet le suivi de marge par famille.</span>
+        </div>
+        <div class="field">
+          <label>Axe analytique — Canal</label>
+          <select>
+            <option>Automatique selon canal de vente</option>
+            <option>Boutique</option>
+            <option>E-commerce</option>
+            <option>Revendeur</option>
+            <option>Export</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Code douanier (export)</label>
+          <input type="text" value="3304 99 00" />
+          <span class="hint">Préparations pour soins de la peau.</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ FOOTER ACTIONS ============ -->
+<footer class="footer-actions">
+  <div class="footer-inner">
+    <span class="footer-info">Modifications non enregistrées · Dernière sauvegarde automatique à 14:32</span>
+    <div class="footer-buttons">
+      <button class="btn-secondary">Annuler</button>
+      <button class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const id = tab.getAttribute('data-tab');
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Checkbox visual state
+  document.querySelectorAll('.check input[type="checkbox"]').forEach(cb => {
+    const label = cb.closest('.check');
+    cb.addEventListener('change', () => {
+      label.classList.toggle('checked', cb.checked);
+    });
+  });
+
+  // Toggle interaction
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => t.classList.toggle('on'));
+  });
+</script>
+
+</body>
+</html>
